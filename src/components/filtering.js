@@ -13,7 +13,7 @@ export function initFiltering(elements, indexes) {
         );
     })
     return (data, state, action) => {
-        if (action.name === 'clear') {
+        if (action && action.name === 'clear') {
             const parent = action.parentElement;
             const input = parent.querySelector('input');
             if (input) {
