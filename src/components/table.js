@@ -11,15 +11,37 @@ export function initTable(settings, onAction) {
     const {tableTemplate, rowTemplate, before, after} = settings;
     const root = cloneTemplate(tableTemplate);
 
-    // @todo: #1.2 —  вывести дополнительные шаблоны до и после таблицы
+    addTemplate(before.reverse(), root, element => root.container.prepend(element));
+    addTemplate(after, root, element => root.container.append(element));
 
-    // @todo: #1.3 —  обработать события и вызвать onAction()
+    root.container.addEventListener('change', () => {onAction()});
+
+    root.container.addEventListener('reset', () => {setTimeout(onAction, 100);});
+
+    root.container.addEventListener('submit', (e) => {
+        e.preventDefault();
+        onAction(e.submitter);
+    })
 
     const render = (data) => {
-        // @todo: #1.1 — преобразовать данные в массив строк на основе шаблона rowTemplate
-        const nextRows = [];
+        const nextRows = data.map(item => {
+            const row = cloneTemplate(rowTemplate)
+            Object.keys(item).forEach(key => {
+                if (row.elements[key]) {
+                    row.elements[key].textContent = item[key];
+                }
+            });
+            return row.container;
+        });
         root.elements.rows.replaceChildren(...nextRows);
     }
 
     return {...root, render};
+}
+
+function addTemplate(arr, root, insertFn) {
+    arr.forEach(subName => {
+        root[subName] = cloneTemplate(subName);
+        insertFn(root[subName].container);
+    });
 }
