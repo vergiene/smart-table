@@ -11,13 +11,13 @@ export function initSorting(columns) {
             order = action.dataset.value;
 
             columns.forEach(column => {
-                if (column.dataset.field !== action.dataset.field) {
+                if (column !== action) {
                     column.dataset.field = 'none';
                 }
             });
         } else {
             columns.forEach(column => {
-                if (column.dataset.field !== 'none') {
+                if (column.dataset.value !== 'none') {
                     field = column.dataset.field;
                     order = column.dataset.value;
                 }

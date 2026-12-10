@@ -21,6 +21,7 @@ const {data, ...indexes} = initData(sourceData);
  */
 function collectState() {
 	const state = processFormData(new FormData(sampleTable.container));
+	state.total = [state.totalFrom, state.totalTo];
 	const rowsPerPage = parseInt(state.rowsPerPage);
 	const page = parseInt(state.page ?? 1);
 
