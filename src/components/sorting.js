@@ -12,7 +12,7 @@ export function initSorting(columns) {
 
             columns.forEach(column => {
                 if (column !== action) {
-                    column.dataset.field = 'none';
+                    column.dataset.value = 'none';
                 }
             });
         } else {
